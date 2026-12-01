@@ -1,7 +1,0 @@
-Tahap Pembersihan,Baris Sebelum,Baris Sesudah,Baris Dihapus,Alasan Bisnis / Teknis
-1. Remove Exact Duplicates,"541,909","536,641","5,268 (0.97%)",Menghindari perhitungan ganda (double counting) pada metrik revenue dan volume.
-2. Remove Cancelled Invoices ('C'),"536,641","527,390","9,251 (1.72%)","Transaksi dengan kode 'C' adalah pembatalan/retur, bukan penjualan aktual."
-3. Filter Quantity > 0 & UnitPrice > 0,"527,390","524,878","2,512 (0.48%)",Menghapus stok rusak/hilang (Quantity <= 0) dan barang gratis/error sistem (UnitPrice <= 0).
-4. Remove Non-Product StockCodes,"524,878","522,714","2,164 (0.41%)","Memisahkan biaya operasional (ongkir POST, biaya bank, dll.) agar analisis fokus pada performa produk."
-5. Feature Engineering & Formatting,"522,714","522,714",0 (0.0%),"Menambahkan kolom TotalRevenue, ekstraksi waktu, dan mempertahankan transaksi tanpa CustomerID untuk analisis penjualan."
-6. Filter Valid CustomerID (Cabang RFM/Cohort),"522,714","391,283","131,431 (25.14%)",Mengeluarkan transaksi guest/tanpa CustomerID khusus untuk dataset RFM & Cohort karena membutuhkan pelacakan identitas pelanggan.
