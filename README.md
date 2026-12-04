@@ -1,25 +1,17 @@
-﻿# Online Retail Customer & Sales Analysis
+﻿Online Retail Customer & Sales Analysis
+Proyek ini menganalisis lebih dari setengah juta data transaksi ritel online berbasis di Inggris (UK) untuk mengidentifikasi pola pertumbuhan penjualan, mengevaluasi performa produk serta ekspansi pasar internasional, memahami tingkat retensi pelanggan (Cohort Analysis), dan memetakan segmentasi nilai pelanggan (RFM Analysis) sebagai dasar pengambilan keputusan pemasaran yang terukur.
 
-Proyek ini menganalisis lebih dari setengah juta data transaksi ritel online berbasis di Inggris (UK) untuk mengidentifikasi pola pertumbuhan penjualan, mengevaluasi performa produk serta ekspansi pasar internasional, memahami tingkat retensi pelanggan (_Cohort Analysis_), dan memetakan segmentasi nilai pelanggan (_RFM Analysis_) sebagai dasar pengambilan keputusan pemasaran yang terukur.
+Business Problem
+Poyek ini akan menjawab lima pertanyaan utama bisnis:
+1. Bagaimana pola pendapatan bulanan sepanjang tahun dan kapan periode puncak (peak season) terjadi?
+2. Produk apa saja yang menjadi penyumbang revenue tertinggi dibandingkan produk yang paling banyak terjual secara volume?
+3. Seberapa besar ketergantungan bisnis terhadap pasar domestik (UK) dan negara internasional mana yang paling potensial untuk ekspansi?
+4. Pada hari dan jam berapa pelanggan paling aktif bertransaksi, serta berapa persen pelanggan baru yang kembali berbelanja di bulan-bulan berikutnya?
+5. Bagaimana komposisi segmen pelanggan berdasarkan nilai belanjanya (RFM) dan strategi apa yang tepat untuk mempertahankan pelanggan bernilai tinggi sekaligus menekan tingkat pembatalan pesanan (retur)?
 
----
-
-## Business Problem
-
-Manajemen membutuhkan pemahaman berbasis data untuk menjawab lima pertanyaan utama bisnis:
-
-1. **Tren & Musiman:** Bagaimana pola pendapatan bulanan sepanjang tahun dan kapan periode puncak (_peak season_) terjadi?
-2. **Performa Produk:** Produk apa saja yang menjadi penyumbang _revenue_ tertinggi dibandingkan produk yang paling banyak terjual secara volume?
-3. **Ekspansi Pasar:** Seberapa besar ketergantungan bisnis terhadap pasar domestik (UK) dan negara internasional mana yang paling potensial untuk ekspansi?
-4. **Perilaku & Retensi Pelanggan:** Pada hari dan jam berapa pelanggan paling aktif bertransaksi, serta berapa persen pelanggan baru yang kembali berbelanja di bulan-bulan berikutnya?
-5. **Segmentasi & Pencegahan Churn:** Bagaimana komposisi segmen pelanggan berdasarkan nilai belanjanya (RFM) dan strategi apa yang tepat untuk mempertahankan pelanggan bernilai tinggi sekaligus menekan tingkat pembatalan pesanan (_retur_)?
-
----
-
-## Dataset & Kamus Data (_Data Dictionary_)
-
-- **Sumber Dataset:** [UCI Machine Learning Repository — Online Retail Dataset](https://archive.ics.uci.edu/dataset/352/online+retail)
-- **Ukuran Awal:** `[541.909]` baris transaksi dan `8` kolom (periode transaksi: Desember 2010 – Desember 2011).
+Dataset & Kamus Data (Data Dictionary)
+Sumber Dataset: [UCI Machine Learning Repository — Online Retail Dataset](https://archive.ics.uci.edu/dataset/352/online+retail)
+Ukuran Awal data berjumlah `[541.909]` baris transaksi dan `8` kolom dengan periode transaksi Desember 2010 – Desember 2011.
 
 | Nama Kolom    | Tipe Data | Deskripsi                                                                                        |
 | :------------ | :-------- | :----------------------------------------------------------------------------------------------- |
@@ -32,27 +24,23 @@ Manajemen membutuhkan pemahaman berbasis data untuk menjawab lima pertanyaan uta
 | `CustomerID`  | String    | Nomor identifikasi unik setiap pelanggan.                                                        |
 | `Country`     | String    | Nama negara tempat tinggal pelanggan.                                                            |
 
----
 
-## Tools & Teknologi
+Tools & Teknologi
+Bahasa Pemrograman: Python
+Manipulasi & Analisis Data: `pandas`, `numpy`
+Visualisasi Data: `matplotlib`, `seaborn`, `plotly`
+Environment & Version Control: Jupyter Notebook, VS Code, Git & GitHub
 
-- **Bahasa Pemrograman:** Python
-- **Manipulasi & Analisis Data:** `pandas`, `numpy`
-- **Visualisasi Data:** `matplotlib`, `seaborn`, `plotly`
-- **Environment & Version Control:** Jupyter Notebook, VS Code, Git & GitHub
-
----
-
-## Metodologi Analisis
-
-1. **Data Inspection (`01_data_inspection.ipynb`):** Memeriksa dimensi data, tipe variabel, proporsi _missing values_ (25% pada `CustomerID`), baris duplikat, serta anomali nilai negatif/nol pada `Quantity` dan `UnitPrice`.
-2. **Data Cleaning & Feature Engineering (`02_data_cleaning.ipynb`):**
+Metodologi Analisis
+1. Data Inspection (`01_data_inspection.ipynb`): Memeriksa dimensi data, tipe variabel, proporsi _missing values_ (25% pada `CustomerID`), baris duplikat, serta anomali nilai negatif/nol pada `Quantity` dan `UnitPrice`.
+2. Data Cleaning & Feature Engineering (`02_data_cleaning.ipynb`):
    - Menerapkan pendekatan _dual-pipeline_: mempertahankan transaksi tanpa `CustomerID` (_guest checkout_) pada dataset penjualan agar metrik _revenue_ akurat 100%, serta menyaring hanya `CustomerID` valid untuk analisis RFM & Cohort.
    - Menambahkan fitur turunan seperti `TotalRevenue`, `InvoiceTotalValue`, `TimeOfDay`, `MarketType`, `CohortMonth`, dan `CohortIndex`.
-3. **Exploratory Data Analysis (`03_eda.ipynb`):** Menganalisis tren musiman, Pareto produk, kontribusi geografis, _heatmap_ jam sibuk, serta deteksi _outlier_ nilai keranjang.
-4. **Advanced Analytics (`04_rfm_cohort.ipynb`):** Melakukan skoring kuantil RFM (_Recency, Frequency, Monetary_), analisis matriks retensi _cohort_ bulanan, dan rasio pembatalan produk.
+3. Exploratory Data Analysis (`03_eda.ipynb`): Menganalisis tren musiman, Pareto produk, kontribusi geografis, _heatmap_ jam sibuk, serta deteksi _outlier_ nilai keranjang.
+4. Advanced Analytics (`04_rfm_cohort.ipynb`): Melakukan skoring kuantil RFM (_Recency, Frequency, Monetary_), analisis matriks retensi _cohort_ bulanan, dan rasio pembatalan produk.
 
-### Data Cleaning Log
+   
+ Data Cleaning Log
 
 | Tahap Pembersihan                                    | Baris Sebelum | Baris Sesudah | Alasan Bisnis / Teknis                                                                        |
 | :--------------------------------------------------- | :-----------: | :-----------: | :-------------------------------------------------------------------------------------------- |
@@ -63,56 +51,44 @@ Manajemen membutuhkan pemahaman berbasis data untuk menjawab lima pertanyaan uta
 | **4. Remove Non-Product StockCodes**                 |  `[524,878]`  |  `[522,714]`  | Memisahkan biaya non-barang (`POST`, `BANK CHARGES`, `D`, `M`) agar fokus ke performa produk. |
 | **5. Filter Valid `CustomerID` (Cabang RFM/Cohort)** |  `[522,714]`  |  `[391,203]`  | Mengeluarkan transaksi _guest_ khusus untuk dataset pelacakan identitas pelanggan.            |
 
----
 
-## Key Findings & Visualisasi
-
-### 1. Lonjakan Musiman Tajam di Kuartal Keempat (Sep–Nov)
+ Key Findings & Visualisasi
+ 1. Lonjakan Musiman Tajam di Kuartal Keempat (Sep–Nov)
 
 ![Monthly Revenue Trend](images/01_monthly_revenue_trend.png)
 
-- Pendapatan menunjukkan tren pertumbuhan konsisten sejak pertengahan tahun dan melonjak tajam pada periode **September hingga November** menjelang musim liburan akhir tahun.
+- Pendapatan menunjukkan tren pertumbuhan konsisten sejak pertengahan tahun dan melonjak tajam pada periode September hingga November menjelang musim liburan akhir tahun.
 
-### 2. Dominasi Pasar UK & Potensi Ekspansi Eropa Barat
+2. Dominasi Pasar UK & Potensi Ekspansi Eropa Barat
 
 ![Revenue by Country](images/03_revenue_by_country.png)
 
 - **United Kingdom** menyumbang lebih dari **80%** total pendapatan perusahaan. Di luar UK, pasar internasional dipimpin oleh **Belanda (Netherlands), EIRE (Irlandia), Jerman, dan Prancis** sebagai target utama ekspansi logistik dan pemasaran.
 
-### 3. Pola Transaksi Berkarakteristik Pembeli Grosir (B2B)
-
+ 3. Pola Transaksi Berkarakteristik Pembeli Grosir (B2B)
 ![Transaction Heatmap](images/04_transaction_heatmap.png)
-
 - Aktivitas pesanan memuncak pada **Senin–Kamis pukul 10:00–15:00** dan sangat sepi di akhir pekan, yang mengindikasikan mayoritas pelanggan adalah pelaku bisnis/grosir (_wholesaler_) dibandingkan pembeli ritel individu.
 
-### 4. Penurunan Tajam Retensi Setelah Bulan Pertama
-
+ 4. Penurunan Tajam Retensi Setelah Bulan Pertama
 ![Cohort Retention Heatmap](images/07_cohort_retention_heatmap.png)
-
 - Rata-rata hanya sekitar **20–25%** pelanggan baru yang kembali berbelanja pada bulan ke-2. Namun, pelanggan yang berhasil melewati bulan ke-3 cenderung memiliki tingkat retensi yang stabil di bulan-bulan berikutnya.
 
-### 5. Konsentrasi Revenue pada Segmen Champions & Loyal
-
+ 5. Konsentrasi Revenue pada Segmen Champions & Loyal
 ![RFM Segmentation](images/06_rfm_segmentation.png)
-
 - Segmen **Champions** dan **Loyal** merupakan tulang punggung pendapatan perusahaan dengan frekuensi belanja tinggi, sementara porsi besar pelanggan berada di segmen **At Risk** dan **Lost** yang membutuhkan intervensi reaktivasi.
 
 ---
 
-## Rekomendasi Bisnis (_Actionable Recommendations_)
-
-1. **Kesiapan Stok & Kampanye Q4 (Agustus–November):** Tingkatkan kapasitas inventaris untuk produk _Top 10 Revenue_ dan _Top 10 Quantity_ mulai akhir Agustus, serta tawarkan paket _bundling_ antara produk laris berharga murah dengan produk bermargin tinggi.
-2. **Program Onboarding 30 Hari Pertama:** Karena penurunan retensi terbesar terjadi setelah bulan pertama, kirimkan penawaran otomatis (_second-purchase voucher_ dengan masa berlaku 30 hari) segera setelah transaksi pertama pelanggan baru selesai.
-3. **Strategi Pemasaran Terdiferensiasi Berdasarkan Segmen RFM:**
+Rekomendasi Bisnis (_Actionable Recommendations_)
+1. Kesiapan Stok & Kampanye Q4 (Agustus–November) dengan meningkatkan kapasitas inventaris untuk produk _Top 10 Revenue_ dan _Top 10 Quantity_ mulai akhir Agustus, serta tawarkan paket _bundling_ antara produk laris berharga murah dengan produk bermargin tinggi.
+2. Program Onboarding 30 Hari Pertama, dikarenakan terjadi penurunan retensi terbesar terjadi setelah bulan pertama, kirimkan penawaran otomatis (_second-purchase voucher_ dengan masa berlaku 30 hari) segera setelah transaksi pertama pelanggan baru selesai.
+3. Strategi Pemasaran Terdiferensiasi Berdasarkan Segmen RFM, dimana
    - **Champions:** Berikan akses _early-bird_ untuk produk baru dan program _referral_ B2B (hindari perang diskon karena segmen ini tidak sensitif harga).
    - **Loyal:** Terapkan program poin loyalitas berjenjang dan penawaran _upselling_ volume pembelian.
    - **At Risk & Lost:** Jalankan kampanye _email win-back_ terpersonalisasi dengan insentif batas waktu khusus bagi pelanggan dengan historis nilai transaksi besar.
-4. **Audit Kualitas Produk Berisiko Retur Tinggi:** Lakukan pengecekan ulang pada kualitas kemasan, ketepatan deskripsi, dan kontrol kualitas untuk produk yang masuk daftar rasio pembatalan tertinggi guna menekan biaya operasional retur.
+4. Audit Kualitas Produk Berisiko Retur Tinggi, hal ini dilakukan pengecekan ulang pada kualitas kemasan, ketepatan deskripsi, dan kontrol kualitas untuk produk yang masuk daftar rasio pembatalan tertinggi guna menekan biaya operasional retur.
 
----
-
-## Cara Menjalankan Proyek Secara Lokal
-
+ Cara Menjalankan Proyek Secara Lokal
 1. **Clone repositori ini:**
 
    ```bash
